@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Submit an account and personal data deletion request for MI Traders Business Suite.">
+  <title>MI Traders Business Suite | Account Deletion</title>
+  <style>
+    :root{--maroon:#741d32;--ink:#202124;--muted:#5f6368;--line:#dedfe3;--bg:#f5f6f8}
+    *{box-sizing:border-box}
+    body{margin:0;padding:22px 12px;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}
+    main{max-width:760px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 20px}
+    h1{font-size:27px;line-height:1.25;color:var(--maroon);margin:0 0 6px}
+    h2{font-size:19px;margin:26px 0 8px}
+    p{margin:9px 0}.muted{color:var(--muted)}
+    label{display:block;font-weight:700;margin:13px 0 5px}
+    input[type=email],input[type=text]{width:100%;padding:12px;border:1px solid #b8bbc2;border-radius:7px;font:inherit}
+    input:focus{outline:2px solid #9a5265;outline-offset:1px}
+    .check{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-weight:400}
+    .check input{margin-top:6px}
+    button{border:0;border-radius:8px;background:var(--maroon);color:#fff;padding:13px 18px;font-size:16px;font-weight:700;width:100%;cursor:pointer}
+    .note{background:#fff7ed;border-left:4px solid #c66b16;padding:12px 14px;border-radius:5px;margin:18px 0}
+    a{color:var(--maroon);overflow-wrap:anywhere}
+    footer{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;color:var(--muted);font-size:14px}
+  </style>
+</head>
+<body>
+<main>
+  <h1>MI Traders Business Suite</h1>
+  <p class="muted"><strong>Account and Personal Data Deletion</strong></p>
+  <p>You can request deletion of your MI Traders Business Suite account and associated personal data using the form below. This page is available even if you have uninstalled the app or cannot sign in.</p>
+
+  <h2>Submit an account deletion request</h2>
+  <form id="deletionForm">
+    <label for="registeredEmail">Registered email address *</label>
+    <input id="registeredEmail" name="registeredEmail" type="email" autocomplete="email" required placeholder="Email used in the app">
+
+    <label for="appName">App name</label>
+    <input id="appName" name="appName" type="text" value="MI Traders Business Suite" readonly>
+
+    <label for="uid">Firebase User ID (UID) – optional</label>
+    <input id="uid" name="uid" type="text" placeholder="Enter UID only if you know it">
+
+    <label class="check">
+      <input id="confirm" type="checkbox" required>
+      <span>I confirm that I am the account owner (or authorised to make this request), and I request deletion of my account and associated personal data.</span>
+    </label>
+
+    <button type="submit">Continue with deletion request</button>
+  </form>
+  <p class="muted">When you press the button, your device's email app will open with your request details filled in. You must press <strong>Send</strong> in that email app to submit the request. If no email app opens, email <a href="mailto:mizaheerabad@gmail.com">mizaheerabad@gmail.com</a> manually with the subject “MI Traders Business Suite - Account Deletion Request”.</p>
+
+  <h2>What happens after you submit?</h2>
+  <ol>
+    <li>MI Traders receives your request at <a href="mailto:mizaheerabad@gmail.com">mizaheerabad@gmail.com</a>.</li>
+    <li>We may contact you to verify account ownership. Never send your password or OTP.</li>
+    <li>After verification, we will process deletion of your app account and associated personal data that is not required to be retained for a lawful purpose.</li>
+    <li>We will send an update or confirmation to your contact email.</li>
+  </ol>
+
+  <h2>Data covered by the request</h2>
+  <p>Deletion may include your app account and authentication account, user profile, personal contact details, profile images or documents, and other personal information linked to your account in MI Traders systems, where applicable and not subject to lawful retention.</p>
+
+  <h2>Data that may be retained</h2>
+  <p>Some records may need to be retained for legal, tax, accounting, security, fraud-prevention, dispute-resolution, or other legitimate compliance purposes. Where retention is required, only the necessary information will be retained for the required period and will not be used for unrelated purposes.</p>
+
+  <h2>Deletion through the app</h2>
+  <p>If you can access the app, open your profile/account section and use the <strong>Delete Account &amp; Data</strong> option, then follow the confirmation steps shown in the app.</p>
+
+  <div class="note"><strong>Important:</strong> Uninstalling the app does not delete your account or personal data. You must submit a deletion request or use the in-app deletion option.</div>
+
+  <h2>Contact</h2>
+  <p>MI Traders<br>Account deletion support: <a href="mailto:mizaheerabad@gmail.com">mizaheerabad@gmail.com</a></p>
+
+  <footer>App: MI Traders Business Suite<br>Developer / Service: MI Traders</footer>
+</main>
+<script>
+document.getElementById('deletionForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+  const email = document.getElementById('registeredEmail').value.trim();
+  const app = document.getElementById('appName').value;
+  const uid = document.getElementById('uid').value.trim() || 'Not provided';
+  if (!document.getElementById('confirm').checked) return;
+  const subject = 'MI Traders Business Suite - Account Deletion Request';
+  const body = [
+    'I request deletion of my account and associated personal data.',
+    '',
+    'App name: ' + app,
+    'Registered email: ' + email,
+    'Firebase User ID (UID): ' + uid,
+    '',
+    'I confirm that I am the account owner or authorised to make this request.'
+  ].join('\n');
+  window.location.href = 'mailto:mizaheerabad@gmail.com?subject=' +
+    encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
